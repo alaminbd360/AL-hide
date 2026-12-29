@@ -20,13 +20,7 @@ jobs:
               unzip -o "$z"
             fi
           done
-          if [ ! -f settings.gradle.kts ]; then
-            SUBDIR=$(find . -maxdepth 3 -name "settings.gradle.kts" -printf "%h\n" | head -n 1)
-            if [ -n "$SUBDIR" ] && [ "$SUBDIR" != "." ]; then
-              cp -r "$SUBDIR"/. .
-            fi
-          fi
-          ls -la
+          sed -i 's/"ছবি ঢোকান"/ছবি ঢোকান/g' app/src/main/java/com/alamin/alhide/ui/VaultHomeScreen.kt
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
